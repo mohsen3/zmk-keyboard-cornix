@@ -2,3 +2,33 @@ config BOARD_CORNIX_CHARGER
     bool "Enable battery charger"
     default y
     depends on ( BOARD_CORNIX_LEFT || BOARD_CORNIX_RIGHT || BOARD_CORNIX_PH_RIGHT )
+
+config CORNIX_CHARGE_LED
+    bool "Show USB charging status on the indicator LEDs"
+    depends on LED_STRIP && ZMK_BATTERY_REPORTING
+    select ZMK_LOW_PRIORITY_WORK_QUEUE
+    help
+      While USB power is present, light the WS2812 indicator LEDs red until
+      the battery is full, then green. LEDs stay off on battery power.
+
+if CORNIX_CHARGE_LED
+
+config CORNIX_CHARGE_LED_FULL_PERCENT
+    int "Battery percentage treated as fully charged"
+    range 50 100
+    default 95
+    help
+      Battery level is estimated from voltage, which rarely reads a clean
+      100% on the charger, so a slightly lower threshold is used.
+
+config CORNIX_CHARGE_LED_BRIGHTNESS
+    int "Charging indicator brightness (0-255)"
+    range 0 255
+    default 32
+
+config CORNIX_CHARGE_LED_BATTERY_INTERVAL
+    int "Seconds between battery samples while charging"
+    range 1 3600
+    default 30
+
+endif # CORNIX_CHARGE_LED

@@ -18,26 +18,15 @@ This community firmwarw has been tested with Cornix using ZMK and provides full 
 
 Cornix shield has 2 RGB LEDs on each side (4 LEDs total), controlled by WS2812 via SPI.
 
-The RGB LED indicator module is **now enabled by default** in this repository! The LEDs provide visual feedback for:
+The LEDs work as a charging indicator on each half:
 
-**Battery Status Indicators:**
-- Green: 80-100% battery
-- Yellow: 50-79% battery
-- Orange: 20-49% battery
-- Red: 0-19% battery
-- Blue: Currently charging
+- Off: running on battery
+- Red: plugged into USB and charging
+- Green: plugged into USB and fully charged
 
-**Connection Status Indicators:**
-- Solid color: Connected to host
-- Slow blink: Disconnected/Searching for connection
-- Fast blink: Pairing mode
+"Full" is estimated from battery voltage (default 95%, which reads as roughly 4.16V on the charger). Brightness, the full threshold and the sampling interval can be tuned in `boards/shields/cornix_indicator/cornix_indicator.conf` via `CONFIG_CORNIX_CHARGE_LED_BRIGHTNESS` (0-255, default 32), `CONFIG_CORNIX_CHARGE_LED_FULL_PERCENT` and `CONFIG_CORNIX_CHARGE_LED_BATTERY_INTERVAL`. The implementation lives in `boards/hitsmaxft/cornix/charge_led.c`.
 
-**LED Configuration:**
-- Brightness: 64/255 (default, optimized for battery life)
-- LED count: 2 per side
-- Pin mapping: Left (P0.24), Right (P0.13)
-
-To adjust brightness or disable LEDs, edit `boards/shields/cornix_indicator/cornix_indicator.conf` and modify `CONFIG_RGBLED_WIDGET_BRIGHTNESS` (0-255).
+Pin mapping: Left (P0.24), Right (P0.13), 2 LEDs per side.
 
 **Note:** LED indicators consume additional power. If you experience reduced battery life, you can disable them by commenting out the `shield: cornix_indicator` lines in `build.yaml`.
 
